@@ -1,0 +1,132 @@
+<!-- Fragmento 1: formularios para cada tipo de consulta por rango de precio -->
+<section th:fragment="filtros" class="p-3">
+    <div class="row p-3 g-3">
+        <!-- Consulta derivada -->
+        <div class="col-md-4">
+            <div class="card h-100" th:classappend="${tipoConsulta == 'derivada'} ? 'border-primary border-2'">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="fa-solid fa-code-branch"></i> [[#{consultas.derivadas}]]</h5>
+                </div>
+                <div class="card-body">
+                    <form th:action="@{/consultas/consultaDerivada}" method="post">
+                        <div class="mb-2">
+                            <label for="derivadaInf" class="form-label">[[#{consultas.precio.inferior}]]</label>
+                            <input type="number" id="derivadaInf" name="precioInf" class="form-control" min="0" step="0.01" required
+                                   th:value="${tipoConsulta == 'derivada'} ? ${precioInf} : ''"/>
+                        </div>
+                        <div class="mb-3">
+                            <label for="derivadaSup" class="form-label">[[#{consultas.precio.superior}]]</label>
+                            <input type="number" id="derivadaSup" name="precioSup" class="form-control" min="0" step="0.01" required
+                                   th:value="${tipoConsulta == 'derivada'} ? ${precioSup} : ''"/>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fa-solid fa-magnifying-glass"></i> [[#{accion.buscar}]]
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <!-- Consulta JPQL -->
+        <div class="col-md-4">
+            <div class="card h-100" th:classappend="${tipoConsulta == 'jpql'} ? 'border-success border-2'">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="fa-solid fa-diagram-project"></i> [[#{consultas.jpql}]]</h5>
+                </div>
+                <div class="card-body">
+                    <form th:action="@{/consultas/consultaJPQL}" method="post">
+                        <div class="mb-2">
+                            <label for="jpqlInf" class="form-label">[[#{consultas.precio.inferior}]]</label>
+                            <input type="number" id="jpqlInf" name="precioInf" class="form-control" min="0" step="0.01" required
+                                   th:value="${tipoConsulta == 'jpql'} ? ${precioInf} : ''"/>
+                        </div>
+                        <div class="mb-3">
+                            <label for="jpqlSup" class="form-label">[[#{consultas.precio.superior}]]</label>
+                            <input type="number" id="jpqlSup" name="precioSup" class="form-control" min="0" step="0.01" required
+                                   th:value="${tipoConsulta == 'jpql'} ? ${precioSup} : ''"/>
+                        </div>
+                        <button type="submit" class="btn btn-success w-100">
+                            <i class="fa-solid fa-magnifying-glass"></i> [[#{accion.buscar}]]
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <!-- Consulta SQL nativa -->
+        <div class="col-md-4">
+            <div class="card h-100" th:classappend="${tipoConsulta == 'sql'} ? 'border-dark border-2'">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0"><i class="fa-solid fa-database"></i> [[#{consultas.sql}]]</h5>
+                </div>
+                <div class="card-body">
+                    <form th:action="@{/consultas/consultaSQL}" method="post">
+                        <div class="mb-2">
+                            <label for="sqlInf" class="form-label">[[#{consultas.precio.inferior}]]</label>
+                            <input type="number" id="sqlInf" name="precioInf" class="form-control" min="0" step="0.01" required
+                                   th:value="${tipoConsulta == 'sql'} ? ${precioInf} : ''"/>
+                        </div>
+                        <div class="mb-3">
+                            <label for="sqlSup" class="form-label">[[#{consultas.precio.superior}]]</label>
+                            <input type="number" id="sqlSup" name="precioSup" class="form-control" min="0" step="0.01" required
+                                   th:value="${tipoConsulta == 'sql'} ? ${precioSup} : ''"/>
+                        </div>
+                        <button type="submit" class="btn btn-dark w-100">
+                            <i class="fa-solid fa-magnifying-glass"></i> [[#{accion.buscar}]]
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="px-4">
+        <a th:href="@{/consultas/listado}" class="btn btn-outline-secondary">
+            <i class="fa-solid fa-list"></i> [[#{consultas.todas}]]
+        </a>
+    </div>
+</section>
+
+<!-- Fragmento 2: resultados de la consulta -->
+<section th:fragment="resultados" class="p-3">
+    <div class="row p-3">
+        <div class="col-md-9">
+            <div class="card p-2">
+                <div class="card-header"><h4>[[#{producto.listado}]]</h4></div>
+                <div class="card-body">
+                    <div th:if="${productos != null and !productos.empty}">
+                        <table class="table table-striped table-hover">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>[[#{producto.descripcion}]]</th>
+                                    <th>[[#{producto.categoria}]]</th>
+                                    <th class="text-end">[[#{producto.precio}]]</th>
+                                    <th class="text-center">[[#{producto.existencias}]]</th>
+                                    <th>[[#{producto.activo}]]</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="p : ${productos}">
+                                    <td>[[${p.idProducto}]]</td>
+                                    <td>[[${p.descripcion}]]</td>
+                                    <td>[[${p.categoria != null ? p.categoria.descripcion : ''}]]</td>
+                                    <td class="text-end">[[${#numbers.formatCurrency(p.precio)}]]</td>
+                                    <td class="text-center">[[${p.existencias}]]</td>
+                                    <td th:text="${p.activo} ? #{producto.estado.activa} : #{producto.estado.inactiva}"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="text-center p-2" th:if="${productos == null or productos.empty}">
+                        <span>[[#{lista.vacia}]]</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center bg-success text-white mb-3">
+                <div class="card-body"><h3>[[#{producto.total}]]</h3>
+                    <h4 class="fs-2"><i class="fas fa-layer-group"></i> [[${totalProductos}]]</h4>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

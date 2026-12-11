@@ -1,8 +1,7 @@
-<!-- 1 Fragmento con formulario unificado para agregar y modificar categoría -->    
-
+<!-- 1 Fragmento con formulario unificado para agregar y modificar producto -->
 <section th:fragment="formulario">
     <div class="row py-4 mb-2 bg-light">
-        <div class="col-md-1">            
+        <div class="col-md-1">
         </div>
         <div class="col-md-3">
             <button type="button"
@@ -22,82 +21,52 @@
             <div class="modal-content">
                 <form id="productoForm" method="post" th:action="@{/producto/guardar}" enctype="multipart/form-data">
                     <div class="modal-header" id="productoModalHeader">
-                        <h5 class="modal-title"id="productoModalTitulo"></h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="[[#{accion.cerrar}]]"></button>
+                        <h5 class="modal-title" id="productoModalTitulo"></h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" th:aria-label="#{accion.cerrar}"></button>
                     </div>
                     <div class="modal-body">
                         <input type="hidden" id="productoId" name="idProducto"/>
                         <input type="hidden" id="productoRutaImagen" name="rutaImagen"/>
 
                         <div class="mb-3">
-                            <label for="productoCategoria">
-                                [[#{producto.categoria}]]
-                            </label>
-                            <select id="productoCategoria"
-                                    name="idCategoria"
-                                    required
-                                    class="form-select" >                             
+                            <label for="productoCategoria">[[#{producto.categoria}]]</label>
+                            <select id="productoCategoria" name="categoria.idCategoria" class="form-select" required>
                                 <option th:each="c : ${categorias}"
-                                        th:value="${c.idCategoria}"[[${c.descripcion}]]</option>
+                                        th:value="${c.idCategoria}"
+                                        th:text="${c.descripcion}"></option>
                             </select>
                         </div>
-                        class="mb-3">
-                        <label for="productoDescripcion">
-                            [[#{producto.descripcion}]]
-                        </label>
-                        <input type="text" id="productoDescripcion" name="descripcion" class="form-control" maxlength="50" required/>
-                    </div>
 
-                    <!-- NUEVO: detalle -->
-                    <div class="mb-3">
-                        <label for="productoDetalle">
-                            [[#{producto.detalle}]]
-                        </label>
-                        <textarea id="productoDetalle" name="detalle" class="form-control" rows="3" required></textarea>
-                        <div 
-                            class="mb-3">
-                            <label for="productoDescripcion">
-                                [[#{producto.descripcion}]]
-                            </label>
+                        <div class="mb-3">
+                            <label for="productoDescripcion">[[#{producto.descripcion}]]</label>
                             <input type="text" id="productoDescripcion" name="descripcion" class="form-control" maxlength="50" required/>
-
                         </div>
 
                         <div class="mb-3">
-                            <label for="productoPrecio">
-                                [[#{producto.precio}]]
-                            </label>
-                            <input type="number" id="productoPrecio" name="precio" class="form-control" min="0" step="0.01" required/>
+                            <label for="productoDetalle">[[#{producto.detalle}]]</label>
+                            <textarea id="productoDetalle" name="detalle" class="form-control" rows="3"></textarea>
                         </div>
 
-                        <div class="mb-3">
-                            <label for="productoExistencias">
-                                [[#{producto.existencias}]]
-                            </label>
-                            <input type="number" id="productoExistencias" name="existencias" class="form-control" min="0" step="1" required/>
+                        <div class="row">
+                            <div class="col-6 mb-3">
+                                <label for="productoPrecio">[[#{producto.precio}]]</label>
+                                <input type="number" id="productoPrecio" name="precio" class="form-control" min="0" step="0.01" required/>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <label for="productoExistencias">[[#{producto.existencias}]]</label>
+                                <input type="number" id="productoExistencias" name="existencias" class="form-control" min="0" step="1" required/>
+                            </div>
                         </div>
 
-                        <div class="mb-3">
-                            <label for="productoActivo">
-                                [[#{producto.activo}]]
-                            </label>
+                        <div class="mb-3 form-check">
                             <input type="checkbox" id="productoActivo" name="activo" class="form-check-input"/>
-                        </div>
-
-                        <div 
-                            class="mb-3">
-                            <label for="productoActivo">
-                                [[#{producto.activo}]]
-                            </label>
-                            <input type="checkbox" id="productoActivo" name="activo" class="form-check-input"/>
+                            <label for="productoActivo" class="form-check-label">[[#{producto.activo}]]</label>
                         </div>
 
                         <div class="mb-3">
-                            <label for="productoImagenFile">
-                                [[#{producto.imagen}]]
-                            </label>
-                            <input type="file" id="productoImagenFile" name="imagenFile" class="form-control"/>
-                            <img id="productoPreview" class="d-none mt-2" alt="[[#{producto.imagen}]]" height="200"/>
+                            <label for="productoImagenFile">[[#{producto.imagen}]]</label>
+                            <input type="file" id="productoImagenFile" name="imagenFile" class="form-control" accept="image/*"/>
+                            <img id="productoPreview" class="d-none mt-2" th:alt="#{producto.imagen}" height="200"/>
                         </div>
                     </div>
                     <div class="modal-footer">
@@ -121,15 +90,15 @@
             <div class="card p-2">
                 <div class="card-header"><h4>[[#{producto.listado}]]</h4></div>
                 <div class="card-body">
-                    <div th:if="${productos != null and !productos.empty}">
-                        <table class="table table-striped table-hover">
+                    <div th:if="${productos != null and !productos.empty}" class="table-responsive">
+                        <table class="table table-striped table-hover align-middle">
                             <thead>
                                 <tr>
                                     <th>#</th>
                                     <th>[[#{producto.descripcion}]]</th>
-                                    <th>[[#{producto.precio}]]</th>
-                                    <th>[[#{producto.existencias}]]</th>
-                                    <th>[[#{producto.total}]]</th>
+                                    <th class="text-end">[[#{producto.precio}]]</th>
+                                    <th class="text-center">[[#{producto.existencias}]]</th>
+                                    <th class="text-end">[[#{producto.total}]]</th>
                                     <th>[[#{producto.imagen}]]</th>
                                     <th>[[#{producto.categoria}]]</th>
                                     <th>[[#{producto.activo}]]</th>
@@ -143,29 +112,33 @@
                                     <td class="text-end">[[${#numbers.formatCurrency(p.precio)}]]</td>
                                     <td class="text-center">[[${p.existencias}]]</td>
                                     <td class="text-end">[[${#numbers.formatCurrency(p.existencias*p.precio)}]]</td>
-                                    <td><img th:if="${p.rutaImagen != null}" th:src="${p.rutaImagen}" alt="Imagen de categoría" height="75"/></td>
-                                    <td>[[${p.idCategoria}]]</td>
+                                    <td><img th:if="${p.rutaImagen != null}" th:src="${p.rutaImagen}" th:alt="${p.descripcion}" height="75"/></td>
+                                    <td>[[${p.categoria != null ? p.categoria.descripcion : ''}]]</td>
                                     <td th:text="${p.activo} ? #{producto.estado.activa} : #{producto.estado.inactiva}"></td>
-                                    <td sec:authorize="hasRole('ROLE_ADMIN')">
-                                        <button type="button" class="btn btn-danger"
+                                    <td sec:authorize="hasRole('ROLE_ADMIN')" class="text-nowrap">
+                                        <button type="button" class="btn btn-danger btn-sm"
                                                 data-bs-toggle="modal" data-bs-target="#confirmModal"
                                                 th:data-bs-id="${p.idProducto}"
                                                 th:data-bs-descripcion="${p.descripcion}">
                                             <i class="fa-solid fa-trash"></i> [[#{accion.eliminar}]]
-                                        </button>                                           
+                                        </button>
                                         <button type="button"
-                                                class="btn btn-warning"
+                                                class="btn btn-warning btn-sm"
                                                 data-bs-toggle="modal"
                                                 data-bs-target="#productoModal"
                                                 data-modo="editar"
                                                 th:data-titulo="#{accion.actualizar}"
                                                 th:data-id="${p.idProducto}"
+                                                th:data-categoria="${p.categoria != null ? p.categoria.idCategoria : ''}"
                                                 th:data-descripcion="${p.descripcion}"
+                                                th:data-detalle="${p.detalle}"
+                                                th:data-precio="${p.precio}"
+                                                th:data-existencias="${p.existencias}"
                                                 th:data-activo="${p.activo}"
                                                 th:data-imagen="${p.rutaImagen != null ? p.rutaImagen : ''}">
                                             <i class="fas fa-pencil-alt"></i>
                                             [[#{accion.actualizar}]]
-                                        </button>                                             
+                                        </button>
                                     </td>
                                 </tr>
                             </tbody>

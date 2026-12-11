@@ -48,13 +48,17 @@ document.addEventListener('DOMContentLoaded', function () {
         header.classList.remove('bg-info', 'bg-warning', 'text-white');
         if (modo === 'editar') {
             id.value = button.getAttribute('data-id') || '';
+            categoria.value = button.getAttribute('data-categoria') || '';
             descripcion.value = button.getAttribute('data-descripcion') || '';
+            detalle.value = button.getAttribute('data-detalle') || '';
+            precio.value = button.getAttribute('data-precio') || '';
+            existencias.value = button.getAttribute('data-existencias') || '';
             activo.checked = button.getAttribute('data-activo') === 'true';
             rutaImagen.value = button.getAttribute('data-imagen') || '';
             mostrarPreviewActual(rutaImagen.value);
             header.classList.add('bg-warning');
         } else {
-            // Una categoría nueva inicia activa
+            // Un producto nuevo inicia activo
             activo.checked = true;
             header.classList.add('bg-info', 'text-white');
         }
