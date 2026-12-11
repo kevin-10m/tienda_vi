@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:th="http://www.thymeleaf.org"
+    xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <header th:replace="~{general/fragmentos :: header}"></header>
+
+        <section class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-md-5 col-lg-4">
+                    <div class="card shadow">
+                        <div class="card-header bg-success text-white text-center">
+                            <h4 class="mb-0"><i class="fa-solid fa-user-lock"></i> [[#{login.login}]]</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="alert alert-danger" th:if="${param.error}">
+                                <i class="fa-solid fa-triangle-exclamation"></i> [[#{error.login}]]
+                            </div>
+                            <div class="alert alert-success" th:if="${param.logout}">
+                                <i class="fa-solid fa-circle-check"></i> [[#{login.salida}]]
+                            </div>
+                            <form th:action="@{/login}" method="post">
+                                <div class="mb-3">
+                                    <label for="username" class="form-label">[[#{login.username}]]</label>
+                                    <input type="text" id="username" name="username" class="form-control" required autofocus/>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="password" class="form-label">[[#{login.password}]]</label>
+                                    <input type="password" id="password" name="password" class="form-control" required/>
+                                </div>
+                                <button type="submit" class="btn btn-success w-100">
+                                    <i class="fa-solid fa-right-to-bracket"></i> [[#{login.login}]]
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+    </body>
+</html>
