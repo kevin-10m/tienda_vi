@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:th="http://www.thymeleaf.org"
+    xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <header th:replace="~{general/fragmentos :: header}"></header>
+
+        <section class="container py-4">
+            <div class="row g-4">
+                <div class="col-md-8">
+                    <div class="card">
+                        <div class="card-header"><h4>[[#{constante.listado}]]</h4></div>
+                        <div class="card-body">
+                            <table class="table table-striped align-middle" th:if="${!constantes.empty}">
+                                <thead><tr><th>[[#{constante.atributo}]]</th><th>[[#{constante.valor}]]</th><th></th></tr></thead>
+                                <tbody>
+                                    <tr th:each="c : ${constantes}">
+                                        <td><code>[[${c.atributo}]]</code></td>
+                                        <td>
+                                            <!-- Cada fila tiene su propio formulario para modificar el valor -->
+                                            <form th:action="@{/constante/guardar}" method="post" class="d-flex gap-2">
+                                                <input type="hidden" name="idConstante" th:value="${c.idConstante}"/>
+                                                <input type="hidden" name="atributo" th:value="${c.atributo}"/>
+                                                <input type="text" name="valor" th:value="${c.valor}"
+                                                       class="form-control form-control-sm" maxlength="150" required/>
+                                                <button type="submit" class="btn btn-warning btn-sm" th:title="#{accion.actualizar}">
+                                                    <i class="fa-solid fa-floppy-disk"></i>
+                                                </button>
+                                            </form>
+                                        </td>
+                                        <td class="text-end">
+                                            <button type="button" class="btn btn-outline-danger btn-sm"
+                                                    data-bs-toggle="modal" data-bs-target="#confirmModal"
+                                                    th:data-bs-id="${c.idConstante}" th:data-bs-descripcion="${c.atributo}">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p class="text-center" th:if="${constantes.empty}">[[#{lista.vacia}]]</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card text-center bg-success text-white mb-3">
+                        <div class="card-body"><h3>[[#{constante.total}]]</h3>
+                            <h4 class="fs-2"><i class="fa-solid fa-sliders"></i> [[${totalConstantes}]]</h4>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header bg-info text-white">[[#{constante.agregar}]]</div>
+                        <div class="card-body">
+                            <form th:action="@{/constante/guardar}" method="post">
+                                <div class="mb-3">
+                                    <label for="atributo" class="form-label">[[#{constante.atributo}]]</label>
+                                    <input type="text" id="atributo" name="atributo" class="form-control" maxlength="25" required/>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="valor" class="form-label">[[#{constante.valor}]]</label>
+                                    <input type="text" id="valor" name="valor" class="form-control" maxlength="150" required/>
+                                </div>
+                                <button type="submit" class="btn btn-success w-100">
+                                    <i class="fa-solid fa-floppy-disk"></i> [[#{accion.guardar}]]
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section th:replace="~{general/fragmentos :: confirmarEliminar(@{/constante/eliminar},'idConstante')}"></section>
+        <section th:replace="~{general/fragmentos :: mostrarToast}"></section>
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+    </body>
+</html>

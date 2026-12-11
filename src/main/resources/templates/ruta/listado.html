@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:th="http://www.thymeleaf.org"
+    xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <header th:replace="~{general/fragmentos :: header}"></header>
+
+        <section class="container py-4">
+            <div class="row g-4">
+                <div class="col-md-8">
+                    <div class="card mb-4">
+                        <div class="card-header"><h5 class="mb-0"><i class="fa-solid fa-lock"></i> [[#{ruta.listado.protegidas}]]</h5></div>
+                        <div class="card-body">
+                            <table class="table table-sm table-striped align-middle" th:if="${!rutasProtegidas.empty}">
+                                <thead><tr><th>[[#{ruta.patron}]]</th><th>[[#{ruta.rol}]]</th><th></th></tr></thead>
+                                <tbody>
+                                    <tr th:each="r : ${rutasProtegidas}">
+                                        <td><code>[[${r.ruta}]]</code></td>
+                                        <td><span class="badge bg-primary">[[${r.rol.rol}]]</span></td>
+                                        <td class="text-end">
+                                            <button type="button" class="btn btn-outline-danger btn-sm"
+                                                    data-bs-toggle="modal" data-bs-target="#confirmModal"
+                                                    th:data-bs-id="${r.idRuta}" th:data-bs-descripcion="${r.ruta}">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p class="text-center" th:if="${rutasProtegidas.empty}">[[#{lista.vacia}]]</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header"><h5 class="mb-0"><i class="fa-solid fa-lock-open"></i> [[#{ruta.listado.permit}]]</h5></div>
+                        <div class="card-body">
+                            <table class="table table-sm table-striped align-middle" th:if="${!rutasAbiertas.empty}">
+                                <thead><tr><th>[[#{ruta.patron}]]</th><th></th></tr></thead>
+                                <tbody>
+                                    <tr th:each="r : ${rutasAbiertas}">
+                                        <td><code>[[${r.ruta}]]</code></td>
+                                        <td class="text-end">
+                                            <button type="button" class="btn btn-outline-danger btn-sm"
+                                                    data-bs-toggle="modal" data-bs-target="#confirmModal"
+                                                    th:data-bs-id="${r.idRuta}" th:data-bs-descripcion="${r.ruta}">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p class="text-center" th:if="${rutasAbiertas.empty}">[[#{lista.vacia}]]</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card text-center bg-success text-white mb-3">
+                        <div class="card-body"><h3>[[#{ruta.total}]]</h3>
+                            <h4 class="fs-2"><i class="fa-solid fa-route"></i> [[${totalRutas}]]</h4>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header bg-info text-white">[[#{ruta.agregar}]]</div>
+                        <div class="card-body">
+                            <form th:action="@{/ruta/guardar}" method="post">
+                                <div class="mb-3">
+                                    <label for="ruta" class="form-label">[[#{ruta.patron}]]</label>
+                                    <input type="text" id="ruta" name="ruta" class="form-control" maxlength="255"
+                                           placeholder="/ejemplo/**" required/>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="idRol" class="form-label">[[#{ruta.rol}]]</label>
+                                    <select id="idRol" name="idRol" class="form-select">
+                                        <option value="">[[#{ruta.sinRol}]]</option>
+                                        <option th:each="rol : ${roles}" th:value="${rol.idRol}" th:text="${rol.rol}"></option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn btn-success w-100">
+                                    <i class="fa-solid fa-floppy-disk"></i> [[#{accion.guardar}]]
+                                </button>
+                            </form>
+                            <p class="small text-muted mt-3 mb-0"><i class="fa-solid fa-circle-info"></i> [[#{ruta.nota}]]</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section th:replace="~{general/fragmentos :: confirmarEliminar(@{/ruta/eliminar},'idRuta')}"></section>
+        <section th:replace="~{general/fragmentos :: mostrarToast}"></section>
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+    </body>
+</html>

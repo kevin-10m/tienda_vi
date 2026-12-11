@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:th="http://www.thymeleaf.org"
+    xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <header th:replace="~{general/fragmentos :: header}"></header>
+
+        <section class="container py-4">
+            <div class="row g-4">
+                <div class="col-md-9">
+                    <div class="card">
+                        <div class="card-header"><h4>[[#{usuario.listado}]]</h4></div>
+                        <div class="card-body table-responsive">
+                            <table class="table table-striped table-hover align-middle" th:if="${!usuarios.empty}">
+                                <thead>
+                                    <tr>
+                                        <th></th>
+                                        <th>[[#{usuario.username}]]</th>
+                                        <th>[[#{usuario.nombre}]]</th>
+                                        <th>[[#{usuario.correo}]]</th>
+                                        <th>[[#{usuario.telefono}]]</th>
+                                        <th>[[#{plantilla.troles}]]</th>
+                                        <th>[[#{usuario.activo}]]</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="u : ${usuarios}">
+                                        <td>
+                                            <img th:if="${u.rutaImagen != null}" th:src="${u.rutaImagen}" alt=""
+                                                 class="rounded-circle" width="40" height="40" style="object-fit: cover;"/>
+                                            <i th:unless="${u.rutaImagen != null}" class="fa-solid fa-circle-user fa-2x text-secondary"></i>
+                                        </td>
+                                        <td>[[${u.username}]]</td>
+                                        <td>[[${u.nombre + ' ' + u.apellidos}]]</td>
+                                        <td>[[${u.correo}]]</td>
+                                        <td>[[${u.telefono}]]</td>
+                                        <td>
+                                            <span th:each="r : ${u.roles}" class="badge bg-primary me-1">[[${r.rol}]]</span>
+                                        </td>
+                                        <td th:text="${u.activo} ? #{texto.si} : #{texto.no}"></td>
+                                        <td>
+                                            <form th:action="@{/usuario/estado}" method="post">
+                                                <input type="hidden" name="idUsuario" th:value="${u.idUsuario}"/>
+                                                <button type="submit" class="btn btn-sm"
+                                                        th:classappend="${u.activo} ? 'btn-outline-danger' : 'btn-outline-success'">
+                                                    <i class="fa-solid" th:classappend="${u.activo} ? 'fa-user-slash' : 'fa-user-check'"></i>
+                                                    [[${u.activo} ? #{usuario.desactivar} : #{usuario.activar}]]
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p class="text-center" th:if="${usuarios.empty}">[[#{lista.vacia}]]</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-center bg-success text-white mb-3">
+                        <div class="card-body"><h3>[[#{usuario.total}]]</h3>
+                            <h4 class="fs-2"><i class="fa-solid fa-users"></i> [[${totalUsuarios}]]</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section th:replace="~{general/fragmentos :: mostrarToast}"></section>
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+    </body>
+</html>
