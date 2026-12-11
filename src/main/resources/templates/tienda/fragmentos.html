@@ -37,6 +37,12 @@
                         <p class="small mb-0 text-danger" th:unless="${p.existencias > 0}">
                             <i class="fa-solid fa-ban"></i> [[#{index.agotado}]]
                         </p>
+                        <form th:action="@{/carrito/agregar}" method="post" class="mt-2" th:if="${p.existencias > 0}">
+                            <input type="hidden" name="idProducto" th:value="${p.idProducto}"/>
+                            <button type="submit" class="btn btn-success btn-sm w-100">
+                                <i class="fa-solid fa-cart-plus"></i> [[#{carrito.agregar}]]
+                            </button>
+                        </form>
                     </div>
                 </div>
             </div>

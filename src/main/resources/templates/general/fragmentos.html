@@ -63,6 +63,14 @@
                     </li>
                 </ul>
                 <ul class="navbar-nav align-items-center">
+                    <!-- Carrito de compras con la cantidad de unidades -->
+                    <li class="nav-item px-2">
+                        <a class="nav-link position-relative" th:href="@{/carrito/listado}" th:title="#{carrito.verCarrito}">
+                            <i class="fa-solid fa-cart-shopping fa-lg"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                                  th:if="${session.carrito != null and !session.carrito.vacio}">[[${session.carrito.cantidadTotal}]]</span>
+                        </a>
+                    </li>
                     <!-- Usuario no autenticado: enlace para ingresar -->
                     <li class="nav-item" sec:authorize="!isAuthenticated()">
                         <a class="nav-link" th:href="@{/login}">
