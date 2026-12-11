@@ -33,12 +33,16 @@
                                     <i class="fa-solid fa-right-to-bracket"></i> [[#{login.login}]]
                                 </button>
                             </form>
+                            <p class="text-center mt-3 mb-0">
+                                <a th:href="@{/registro/nuevo}"><i class="fa-solid fa-user-plus"></i> [[#{registro.crearCuenta}]]</a>
+                            </p>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
+        <section th:replace="~{general/fragmentos :: mostrarToast}"></section>
         <footer th:replace="~{general/fragmentos :: footer}"></footer>
     </body>
 </html>

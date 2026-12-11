@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:th="http://www.thymeleaf.org"
+    xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <header th:replace="~{general/fragmentos :: header}"></header>
+
+        <section class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-md-8 col-lg-6">
+                    <div class="card shadow">
+                        <div class="card-header bg-success text-white text-center">
+                            <h4 class="mb-0"><i class="fa-solid fa-user-plus"></i> [[#{registro.titulo}]]</h4>
+                        </div>
+                        <div class="card-body">
+                            <form th:action="@{/registro/crear}" th:object="${usuario}" method="post">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="nombre" class="form-label">[[#{usuario.nombre}]]</label>
+                                        <input type="text" th:field="*{nombre}" class="form-control" maxlength="20" required/>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="apellidos" class="form-label">[[#{usuario.apellidos}]]</label>
+                                        <input type="text" th:field="*{apellidos}" class="form-control" maxlength="30" required/>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="correo" class="form-label">[[#{usuario.correo}]]</label>
+                                        <input type="email" th:field="*{correo}" class="form-control" maxlength="75" required/>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="telefono" class="form-label">[[#{usuario.telefono}]]</label>
+                                        <input type="tel" th:field="*{telefono}" class="form-control" maxlength="25"/>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="username" class="form-label">[[#{usuario.username}]]</label>
+                                        <input type="text" th:field="*{username}" class="form-control" maxlength="30" required/>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="password" class="form-label">[[#{usuario.password}]]</label>
+                                        <input type="password" id="password" name="password" class="form-control" minlength="4" required/>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-success w-100">
+                                    <i class="fa-solid fa-user-check"></i> [[#{accion.registrar}]]
+                                </button>
+                            </form>
+                            <p class="text-center mt-3 mb-0">
+                                <a th:href="@{/login}">[[#{registro.yaTiene}]]</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section th:replace="~{general/fragmentos :: mostrarToast}"></section>
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+    </body>
+</html>

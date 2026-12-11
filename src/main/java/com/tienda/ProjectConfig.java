@@ -22,9 +22,7 @@ public class ProjectConfig implements WebMvcConfigurer {
     public void addViewControllers(ViewControllerRegistry registry) {
         //La página principal ahora la atiende IndexController
         registry.addViewController("/login").setViewName("login");
-        registry.addViewController("/errores/403").setViewName("errores/403");
-        registry.addViewController("/registro/nuevo").setViewName("/registro/nuevo");
-    }
+        registry.addViewController("/errores/403").setViewName("errores/403");    }
 
     /* El siguiente método se utilizar para publicar en la nube, independientemente  */
     @Bean

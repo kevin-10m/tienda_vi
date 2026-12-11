@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:th="http://www.thymeleaf.org"
+    xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <header th:replace="~{general/fragmentos :: header}"></header>
+
+        <section class="container py-4">
+            <h3 class="mb-4"><i class="fa-solid fa-user-gear"></i> [[#{plantilla.titulo_gestion_roles}]]</h3>
+
+            <!-- Selección del usuario -->
+            <form th:action="@{/usuario_rol/mantenimiento}" method="get" class="row g-2 mb-4">
+                <div class="col-md-6">
+                    <select name="idUsuario" class="form-select" onchange="this.form.submit()">
+                        <option th:each="u : ${usuarios}" th:value="${u.idUsuario}"
+                                th:selected="${usuarioSel != null and u.idUsuario == usuarioSel.idUsuario}"
+                                th:text="${u.username + ' - ' + u.nombre + ' ' + u.apellidos}"></option>
+                    </select>
+                </div>
+            </form>
+
+            <div class="row g-4" th:if="${usuarioSel != null}">
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-header bg-primary text-white">[[#{role.usuario}]]</div>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between align-items-center"
+                                th:each="r : ${rolesAsignados}">
+                                <span><i class="fa-solid fa-user-shield"></i> [[${r.rol}]]</span>
+                                <form th:action="@{/usuario_rol/quitar}" method="post">
+                                    <input type="hidden" name="idUsuario" th:value="${usuarioSel.idUsuario}"/>
+                                    <input type="hidden" name="idRol" th:value="${r.idRol}"/>
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                                        <i class="fa-solid fa-minus"></i>
+                                    </button>
+                                </form>
+                            </li>
+                            <li class="list-group-item text-muted" th:if="${rolesAsignados.empty}">[[#{role.no_asignados}]]</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-header bg-secondary text-white">[[#{plantilla.troles}]]</div>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between align-items-center"
+                                th:each="r : ${rolesDisponibles}">
+                                <span>[[${r.rol}]]</span>
+                                <form th:action="@{/usuario_rol/agregar}" method="post">
+                                    <input type="hidden" name="idUsuario" th:value="${usuarioSel.idUsuario}"/>
+                                    <input type="hidden" name="idRol" th:value="${r.idRol}"/>
+                                    <button type="submit" class="btn btn-sm btn-outline-success">
+                                        <i class="fa-solid fa-plus"></i>
+                                    </button>
+                                </form>
+                            </li>
+                            <li class="list-group-item text-muted" th:if="${rolesDisponibles.empty}">[[#{role.todos_asignados}]]</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section th:replace="~{general/fragmentos :: mostrarToast}"></section>
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+    </body>
+</html>
