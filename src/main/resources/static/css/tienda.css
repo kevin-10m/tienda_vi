@@ -1,0 +1,28 @@
+/* Estilos propios de TechShop (complementan Bootstrap) */
+
+.producto-card .card-img-top {
+    height: 180px;
+    object-fit: cover;
+}
+
+.producto-card {
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.producto-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .15) !important;
+}
+
+/* Recorta el detalle a 3 líneas para que todas las tarjetas tengan la misma altura */
+.producto-detalle {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.header .navbar .nav-link,
+.header .navbar .navbar-brand {
+    color: #198754;
+}

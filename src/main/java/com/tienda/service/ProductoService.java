@@ -36,6 +36,12 @@ public class ProductoService {
         return productoRepository.findById(idProducto);
     }
 
+    //Productos activos de una categoría (para la tienda pública)
+    @Transactional(readOnly = true)
+    public List<Producto> getProductosPorCategoria(Integer idCategoria) {
+        return productoRepository.findByActivoTrueAndCategoriaIdCategoria(idCategoria);
+    }
+
     //Consulta derivada por rango de precios
     @Transactional(readOnly = true)
     public List<Producto> consultaDerivada(BigDecimal precioInf, BigDecimal precioSup) {

@@ -1,0 +1,49 @@
+<!-- Fragmento 1: filtro de categorías de la tienda pública -->
+<section th:fragment="categorias" class="container pt-4">
+    <h2 class="mb-3"><i class="fa-solid fa-store"></i> [[#{index.nuestrosProductos}]]</h2>
+    <ul class="nav nav-pills flex-wrap gap-2">
+        <li class="nav-item">
+            <a class="nav-link border" th:href="@{/}"
+               th:classappend="${categoriaActual == 0} ? 'active'">[[#{index.todas}]]</a>
+        </li>
+        <li class="nav-item" th:each="c : ${categorias}">
+            <a class="nav-link border" th:href="@{/productos/categoria/{id}(id=${c.idCategoria})}"
+               th:classappend="${categoriaActual == c.idCategoria} ? 'active'">[[${c.descripcion}]]</a>
+        </li>
+    </ul>
+</section>
+
+<!-- Fragmento 2: tarjetas de productos -->
+<section th:fragment="productos" class="container py-4">
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4" th:if="${productos != null and !productos.empty}">
+        <div class="col" th:each="p : ${productos}">
+            <div class="card h-100 shadow-sm producto-card">
+                <img th:if="${p.rutaImagen != null and p.rutaImagen != ''}" th:src="${p.rutaImagen}"
+                     class="card-img-top" th:alt="${p.descripcion}"/>
+                <div th:unless="${p.rutaImagen != null and p.rutaImagen != ''}"
+                     class="card-img-top d-flex align-items-center justify-content-center bg-light text-secondary">
+                    <i class="fa-solid fa-image fa-3x"></i>
+                </div>
+                <div class="card-body d-flex flex-column">
+                    <span class="badge bg-secondary align-self-start mb-2"
+                          th:if="${p.categoria != null}">[[${p.categoria.descripcion}]]</span>
+                    <h5 class="card-title">[[${p.descripcion}]]</h5>
+                    <p class="card-text small text-muted producto-detalle">[[${p.detalle}]]</p>
+                    <div class="mt-auto">
+                        <p class="fs-5 fw-bold mb-1">[[${#numbers.formatCurrency(p.precio)}]]</p>
+                        <p class="small mb-0" th:if="${p.existencias > 0}">
+                            <i class="fa-solid fa-box text-success"></i> [[#{index.disponibles}]]: [[${p.existencias}]]
+                        </p>
+                        <p class="small mb-0 text-danger" th:unless="${p.existencias > 0}">
+                            <i class="fa-solid fa-ban"></i> [[#{index.agotado}]]
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="text-center p-5" th:if="${productos == null or productos.empty}">
+        <i class="fa-solid fa-box-open fa-3x text-secondary mb-3"></i>
+        <p>[[#{lista.vacia}]]</p>
+    </div>
+</section>

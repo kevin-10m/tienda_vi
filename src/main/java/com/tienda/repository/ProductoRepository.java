@@ -15,6 +15,9 @@ public interface ProductoRepository
     //Se crea una consulta "derivada" para recuperar SOLO los registros de las productos activas
     public List<Producto> findByActivoTrue();
 
+    //Consulta derivada: productos activos de una categoría específica
+    public List<Producto> findByActivoTrueAndCategoriaIdCategoria(Integer idCategoria);
+
     //Consulta derivada: productos con precio dentro de un rango, ordenados por precio
     public List<Producto> findByPrecioBetweenOrderByPrecioAsc(BigDecimal precioInf, BigDecimal precioSup);
 
